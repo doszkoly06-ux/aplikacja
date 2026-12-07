@@ -1,5 +1,4 @@
-
-
+%%writefile app.py
 import streamlit as st
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
@@ -76,7 +75,7 @@ ax.add_patch(patches.Rectangle((73.5, 10), 5.0, 6.5, facecolor='#5C3A21', zorder
 ax.add_patch(patches.Rectangle((70.5, 9.5), 11.0, 1.5, facecolor='#3E2716', zorder=2))
 
 # Trzy piętra gałęzi (trójkąty)
-tree_tiers = [ 
+tree_tiers = [
     ([[61, 16], [91, 16], [76, 30]], '#1B5E20'),
     ([[63.5, 25], [88.5, 25], [76, 39]], '#237027'),
     ([[66.5, 34], [85.5, 34], [76, 47.5]], '#2E8532'),
@@ -156,7 +155,6 @@ ax.add_patch(patches.Rectangle((sx - 5.0, 41.2), 10.0, 1.6, facecolor='#F8F9FA',
 ax.add_patch(patches.Circle((sx, 49.5), 1.3, facecolor='#F8F9FA', zorder=7)) # pompon
 
 # 5. GENEROWANIE PREZENTÓW DLA MIKOŁAJA
-# Współrzędne i kolory paczek prezentów
 present_presets = [
     {"x": 30.0, "y": 11.5, "width": 3.5, "height": 3.5, "color": "#D62828", "ribbon": "#FFB703"},
     {"x": 34.5, "y": 11.0, "width": 4.5, "height": 4.5, "color": "#003049", "ribbon": "#FDF0D5"},
@@ -167,12 +165,10 @@ present_presets = [
 
 for idx in range(min(num_presents, len(present_presets))):
     p = present_presets[idx]
-    # Paczka
-    ax.add_patch(patches.Rectangle((p["x"], p["y"]), p["width"], p["height"], facecolor=p["color"], edgecolor='#1D1E22', lw=0.8, zorder=6))
-    # Wstążka pionowa
+    ax.add_patch(patches.Rectangle((p["x"], p["y"]), p["width"], p["height"], facecolor=p["color"], edgecolor=
+'#1D1E22', lw=0.8, zorder=6))
     ax.add_patch(patches.Rectangle((p["x"] + p["width"]/2 - 0.3, p["y"]), 0.6, p["height"], facecolor=p["ribbon"], zorder=7))
-    # Wstążka pozioma
     ax.add_patch(patches.Rectangle((p["x"], p["y"] + p["height"]/2 - 0.3), p["width"], 0.6, facecolor=p["ribbon"], zorder=7))
 
-# Wyświetlanie wykresu w aplikacji Streamlit
+# Wyświetlanie wykresu
 st.pyplot(fig)
