@@ -1,2 +1,4 @@
-st.title("Świąteczny Generator z Mikołajem")
-st.sidebar.header("Ustawienia postaci i sceny")
+%%writefile requirements.txt
+streamlit>=1.35.0
+matplotlib>=3.7.0
+numpy>=1.24.0
