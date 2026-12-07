@@ -1,3 +1,8 @@
+# requirements.txt:
+# streamlit
+# matplotlib
+# numpy
+
 import streamlit as st
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
@@ -150,10 +155,11 @@ ax.add_patch(patches.Circle((sx, 38.5), 0.7, facecolor='#FF8A8A', zorder=7))
 
 # Czapka Mikołaja
 ax.add_patch(patches.Polygon([[sx - 4.7, 42.0], [sx + 4.7, 42.0], [sx, 49.0]], closed=True, facecolor='#D62828', zorder=6))
-ax.add_patch(patches.Rectangle((sx - 5.0, 41.2), 10.0, 1.6, facecolor='#F8F9FA', zorder=7, rx=0.5, ry=0.5)) # futerko czapki
+ax.add_patch(patches.Rectangle((sx - 5.0, 41.2), 10.0, 1.6, facecolor='#F8F9FA', zorder=7)) # usunięto rx/ry dla kompatybilności
 ax.add_patch(patches.Circle((sx, 49.5), 1.3, facecolor='#F8F9FA', zorder=7)) # pompon
 
 # 5. GENEROWANIE PREZENTÓW DLA MIKOŁAJA
+# Współrzędne i kolory paczek prezentów
 present_presets = [
     {"x": 30.0, "y": 11.5, "width": 3.5, "height": 3.5, "color": "#D62828", "ribbon": "#FFB703"},
     {"x": 34.5, "y": 11.0, "width": 4.5, "height": 4.5, "color": "#003049", "ribbon": "#FDF0D5"},
@@ -164,9 +170,12 @@ present_presets = [
 
 for idx in range(min(num_presents, len(present_presets))):
     p = present_presets[idx]
+    # Paczka
     ax.add_patch(patches.Rectangle((p["x"], p["y"]), p["width"], p["height"], facecolor=p["color"], edgecolor='#1D1E22', lw=0.8, zorder=6))
+    # Wstążka pionowa
     ax.add_patch(patches.Rectangle((p["x"] + p["width"]/2 - 0.3, p["y"]), 0.6, p["height"], facecolor=p["ribbon"], zorder=7))
+    # Wstążka pozioma
     ax.add_patch(patches.Rectangle((p["x"], p["y"] + p["height"]/2 - 0.3), p["width"], 0.6, facecolor=p["ribbon"], zorder=7))
 
-# Wyświetlanie wykresu
+# Wyświetlanie wykresu w aplikacji Streamlit
 st.pyplot(fig)
