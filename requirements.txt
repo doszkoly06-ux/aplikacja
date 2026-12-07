@@ -1,0 +1,2 @@
+st.title("Świąteczny Generator z Mikołajem")
+st.sidebar.header("Ustawienia postaci i sceny")
