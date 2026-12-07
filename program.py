@@ -165,8 +165,7 @@ present_presets = [
 
 for idx in range(min(num_presents, len(present_presets))):
     p = present_presets[idx]
-    ax.add_patch(patches.Rectangle((p["x"], p["y"]), p["width"], p["height"], facecolor=p["color"], edgecolor=
-'#1D1E22', lw=0.8, zorder=6))
+    ax.add_patch(patches.Rectangle((p["x"], p["y"]), p["width"], p["height"], facecolor=p["color"], edgecolor='#1D1E22', lw=0.8, zorder=6))
     ax.add_patch(patches.Rectangle((p["x"] + p["width"]/2 - 0.3, p["y"]), 0.6, p["height"], facecolor=p["ribbon"], zorder=7))
     ax.add_patch(patches.Rectangle((p["x"], p["y"] + p["height"]/2 - 0.3), p["width"], 0.6, facecolor=p["ribbon"], zorder=7))
 
